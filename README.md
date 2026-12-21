@@ -1,5 +1,7 @@
 # Decimal digit-product chains with unbounded steps
 
+Lean formalization by **Sehoon Kim** with OpenAI Codex. See [authorship and automation](formalization.yaml).
+
 Let $P(n)$ be the product of the decimal digits of a positive integer $n$.
 Start at $m$ and repeatedly replace the current number $n$ by $n+P(n)$.
 When the product stays equal to a positive integer $p$ for $L$ terms,

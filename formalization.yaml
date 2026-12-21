@@ -8,8 +8,8 @@ project:
     chain can have product congruent to 12 modulo 36. Two consecutive integers
     can both start three-term chains. In each construction the starts and
     all the corresponding step sizes can simultaneously exceed any given bound.
-  authors: ["sehoon-prolly"]
-  responsible_maintainers: ["sehoon-prolly"]
+  authors: ["Sehoon Kim"]
+  responsible_maintainers: ["Sehoon Kim"]
   license: "Apache-2.0"
 
 classification:
