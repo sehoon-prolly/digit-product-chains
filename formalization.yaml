@@ -1,0 +1,121 @@
+version: "v0.4"
+project:
+  name: "Decimal digit-product chains with unbounded steps"
+  description: >-
+    Write P(n) for the product of the decimal digits of a positive integer.
+    We answer three questions in OEIS A340907 about iterating n ↦ n + P(n).
+    Four successive terms can have the same positive product. A three-term
+    chain can have product congruent to 12 modulo 36. Two consecutive integers
+    can both start three-term chains. In each construction the starts and
+    all the corresponding step sizes can simultaneously exceed any given bound.
+  authors: ["sehoon-prolly"]
+  responsible_maintainers: ["sehoon-prolly"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A63", "11B83"]
+
+sources:
+  - title: "Four-term decimal chains, exceptional products and adjacent starts with arbitrarily large steps"
+    type: original-proof
+    relationship: other
+    note: >-
+      The witnesses and the growing-step constructions were developed in this
+      project and are first presented here. We found no prior solution in the
+      sources searched. The extent and limitations of the search are in PRIOR_WORK.md.
+  - title: "OEIS A340907, starts of three-term digit-product chains"
+    id: "https://oeis.org/A340907"
+    authors: ["Bernard Schott"]
+    contributors:
+      - name: "David A. Corneth"
+        role: "Proposed the divisibility and gap questions and supplied the reference table"
+      - name: "Amiram Eldar"
+        role: "Suggested the three-term condition and supplied initial terms"
+    type: web discussion
+    relationship: background
+    location: "Comments and revision history, January and February 2021"
+    note: "Source of the three questions and numerical observations."
+    author_endorsement: not-contacted
+  - title: "66th Moscow Mathematical Olympiad"
+    id: "https://mmo.mccme.ru/2003/resh/8.htm"
+    location: "Grade 8, problem 2 and solution, 2003"
+    type: other
+    relationship: background
+    note: "A pair construction with unchanged product using leading ones."
+  - title: "Pary flirtujące"
+    id: "https://blog.polityka.pl/penszko/2011/09/03/pary-flirtujace/#comment-155527"
+    authors: ["Marek Penszko"]
+    contributors:
+      - name: "Jazz"
+        role: "Posted a three-term example on 4 September 2011"
+    type: web discussion
+    relationship: background
+    note: "Earlier example of a chain of length three."
+related_formalizations: []
+
+status:
+  scope: >-
+    Three existential answers and two unboundedness theorems in base ten.
+    The work does not determine the longest possible chain or the smallest
+    starts. The five deliberately unproved statements in Challenge are
+    excluded from the Solution proof counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6 family"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex agents searched for the problem and prior work, designed and
+        ran the C++ search, checked decimal expansions in Python, derived the
+        scaling constructions and wrote the Lean statements and proofs.
+        Local checks included Lean, leanchecker, con-ron and NanoDa.
+      prompting_notes: >-
+        The human maintainer requested a search for an open question,
+        a recorded experiment plan, formal verification and a prior-work check.
+  notes: >-
+    The maintainer directed the project and requested publication.
+    AI agents performed the mathematical and programming work.
+    The Lean proof checks integers by kernel reduction and proves the
+    infinite families by induction independently of the search implementation.
+
+fidelity:
+  divergences: >-
+    For positive n with P(n) positive, equal products make iteration identical
+    to an arithmetic progression. The recursion uses P(0) = 1 to terminate
+    the empty digit product. Zero is excluded as a start. The two starts in
+    the gap construction may have different products.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: >-
+    A separate Codex agent checked all five formal statements against the
+    intended claims and checked the numerical examples. Independent human
+    review is pending.
+alignment:
+  namespace: DigitChains
+  statements:
+    - source: "A340907, longer chain"
+      lean: DigitChains.four_terms
+      module: Solution
+      status: proved
+    - source: "A340907, small gaps"
+      lean: DigitChains.consecutive
+      module: Solution
+      status: proved
+    - source: "A340907, divisibility by 36"
+      lean: DigitChains.exception36
+      module: Solution
+      status: proved
+    - source: "Growth of four-term chains and remainder-12 triples"
+      lean: DigitChains.large_steps
+      module: Solution
+      status: proved
+    - source: "Growth of both steps at an adjacent pair of starts"
+      lean: DigitChains.large_consecutive
+      module: Solution
+      status: proved

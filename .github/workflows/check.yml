@@ -1,0 +1,29 @@
+name: Check proofs and reproduce witnesses
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          build: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Reproduce the three searches
+        run: |
+          mkdir -p .cache
+          g++ -std=c++17 -Wall -Wextra -Werror -O3 scripts/find.cpp -o .cache/find
+          .cache/find > .cache/witnesses.txt
+          diff -u scripts/witnesses.txt .cache/witnesses.txt
+      - name: Verify all mathematical claims
+        run: bash scripts/check.sh

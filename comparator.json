@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DigitChains.four_terms",
+    "DigitChains.consecutive",
+    "DigitChains.exception36",
+    "DigitChains.large_steps",
+    "DigitChains.large_consecutive"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
